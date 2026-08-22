@@ -1,10 +1,13 @@
+import { Link } from "react-router-dom";
+import { SAMPLE_DOCUMENT } from "@/preview/sampleDocument";
+
 export function DocumentsPage() {
   return (
     <section className="space-y-6">
       <div>
         <h1 className="text-2xl font-semibold text-white">Financial reports</h1>
         <p className="mt-2 text-sm text-slate-400">
-          Upload PDFs and inspect processing status. Upload handling is not implemented yet.
+          A sample report is included for preview. Uploading your own PDFs is not implemented yet.
         </p>
       </div>
       <div className="rounded-xl border border-dashed border-slate-700 bg-slate-900/50 p-10 text-center">
@@ -22,9 +25,16 @@ export function DocumentsPage() {
           </thead>
           <tbody className="text-slate-300">
             <tr className="border-t border-slate-800">
-              <td className="px-4 py-3">No documents uploaded</td>
-              <td className="px-4 py-3">—</td>
-              <td className="px-4 py-3">—</td>
+              <td className="px-4 py-3">
+                <Link
+                  to={`/documents/${SAMPLE_DOCUMENT.id}/pages/1`}
+                  className="text-emerald-400 hover:text-emerald-300"
+                >
+                  {SAMPLE_DOCUMENT.filename}
+                </Link>
+              </td>
+              <td className="px-4 py-3">{SAMPLE_DOCUMENT.pageCount}</td>
+              <td className="px-4 py-3">{SAMPLE_DOCUMENT.status}</td>
             </tr>
           </tbody>
         </table>

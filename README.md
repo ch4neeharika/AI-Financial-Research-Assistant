@@ -2,11 +2,11 @@
 
 Production-ready scaffold for a research assistant that lets users log in, upload financial PDFs, ask questions, and review cited document pages.
 
-Auth and market-data lookup are implemented. Document upload and Q&A remain stubs.
+Auth, market-data lookup, and a bundled sample PDF preview are implemented. Uploading your own files and live Q&A remain stubs.
 
 ## Preview
 
-Sign in works. The Documents and Research screens are the main app shell; upload and AI answers are not implemented yet.
+The UI includes a fake two-page **Acme Corp FY2024** report so you can open a cited PDF page. It is demo content, not a real filing.
 
 **Sign in**
 
@@ -38,7 +38,8 @@ Sign in works. The Documents and Research screens are the main app shell; upload
 ```
 .
 ├── backend/          Spring Boot API (layered architecture)
-├── frontend/         React SPA
+├── frontend/         React SPA (sample PDF in public/samples/)
+├── docs/screenshots/ README preview images
 ├── docker-compose.yml
 └── .env.example
 ```
