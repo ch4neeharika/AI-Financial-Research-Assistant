@@ -1,0 +1,68 @@
+{
+  "quoteSummary": {
+    "result": [
+      {
+        "assetProfile": {
+          "sector": "Technology",
+          "industry": "Consumer Electronics",
+          "longBusinessSummary": "Apple designs and manufactures consumer electronics."
+        },
+        "price": {
+          "longName": "Apple Inc.",
+          "shortName": "Apple",
+          "currency": "USD",
+          "exchangeName": "NMS",
+          "marketCap": 3400000000000
+        },
+        "summaryDetail": {
+          "currency": "USD",
+          "marketCap": 3400000000000,
+          "dividendYield": 0.0045
+        },
+        "defaultKeyStatistics": {
+          "trailingPE": 32.1,
+          "forwardPE": 28.4,
+          "trailingEps": 6.42,
+          "beta": 1.2
+        },
+        "financialData": {
+          "profitMargins": 0.24,
+          "operatingMargins": 0.31,
+          "returnOnEquity": 1.47,
+          "returnOnAssets": 0.22,
+          "revenueGrowth": 0.06,
+          "debtToEquity": 1.87,
+          "freeCashflow": 100000000000
+        },
+        "incomeStatementHistory": {
+          "incomeStatementHistory": [
+            {
+              "endDate": { "raw": 1727395200, "fmt": "2024-09-27" },
+              "totalRevenue": { "raw": 391035000000 },
+              "netIncome": { "raw": 93736000000 }
+            }
+          ]
+        },
+        "balanceSheetHistory": {
+          "balanceSheetStatements": [
+            {
+              "endDate": { "raw": 1727395200, "fmt": "2024-09-27" },
+              "totalAssets": { "raw": 364980000000 },
+              "totalLiab": { "raw": 308030000000 }
+            }
+          ]
+        },
+        "cashflowStatementHistory": {
+          "cashflowStatements": [
+            {
+              "endDate": { "raw": 1727395200, "fmt": "2024-09-27" },
+              "totalCashFromOperatingActivities": { "raw": 118254000000 },
+              "freeCashFlow": { "raw": 108807000000 }
+            }
+          ]
+        }
+      }
+    ],
+    "error": null
+  }
+}
