@@ -2,11 +2,11 @@
 
 Production-ready scaffold for a research assistant that lets users log in, upload financial PDFs, ask questions, and review cited document pages.
 
-Auth, market-data lookup, and a bundled sample PDF preview are implemented. Uploading your own files and live Q&A remain stubs.
+Auth, market-data lookup, PDF upload with page-text indexing, and cited question answering are implemented. Answers are extractive (retrieved from your PDFs); they do not call an external LLM.
 
 ## Preview
 
-The UI includes a fake two-page **Acme Corp FY2024** report so you can open a cited PDF page. It is demo content, not a real filing.
+The UI includes a fake two-page **Acme Corp FY2024** report for preview. Use **Use sample Acme report** on Documents to upload it, then ask questions on Research.
 
 **Sign in**
 
@@ -47,7 +47,7 @@ The UI includes a fake two-page **Acme Corp FY2024** report so you can open a ci
 Backend packages follow a classic layered model:
 
 - `controller` — REST endpoints
-- `service` — application use cases (auth and market data implemented; others stubbed)
+- `service` — application use cases (auth, market data, documents, and Q&A)
 - `client` — outbound providers (Yahoo Finance behind `FinancialDataProvider`)
 - `repository` — Spring Data JPA
 - `domain` — persistence entities
@@ -145,17 +145,16 @@ cd backend
 ./mvnw test
 ```
 
-## Planned API surface
+## Documents and research API
+
+Sign in, then send `Authorization: Bearer <token>`. Upload a PDF to extract page text. Ask a question to search those pages and return an answer with citations.
 
 | Method | Path | Purpose |
 | --- | --- | --- |
-| POST | `/api/v1/auth/login` | Authenticate (implemented) |
-| POST | `/api/v1/auth/register` | Register (implemented) |
 | GET | `/api/v1/documents` | List uploaded reports |
 | POST | `/api/v1/documents` | Upload a financial PDF |
 | GET | `/api/v1/documents/{id}` | Document metadata |
-| GET | `/api/v1/documents/{id}/pages/{pageNumber}` | Cited page |
+| GET | `/api/v1/documents/{id}/file` | Stored PDF |
+| GET | `/api/v1/documents/{id}/pages/{pageNumber}` | Cited page text |
 | POST | `/api/v1/queries` | Ask a question |
-| GET | `/api/v1/queries/{id}` | Question + AI answer + citations |
-
-Authenticated document and query endpoints currently return `501 Not Implemented`.
+| GET | `/api/v1/queries/{id}` | Question + answer + citations |

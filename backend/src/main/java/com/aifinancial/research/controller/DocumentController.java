@@ -9,10 +9,13 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
+import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -47,6 +50,18 @@ public class DocumentController {
     @Operation(summary = "Upload a financial PDF")
     public DocumentResponse upload(@RequestPart("file") MultipartFile file) {
         return documentService.upload(currentUserId(), file);
+    }
+
+    @GetMapping("/{documentId}/file")
+    @Operation(summary = "Download the stored PDF")
+    public ResponseEntity<Resource> file(@PathVariable UUID documentId) {
+        UUID userId = currentUserId();
+        DocumentResponse document = documentService.get(userId, documentId);
+        Resource file = documentService.loadFile(userId, documentId);
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_PDF)
+                .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + document.originalFilename() + "\"")
+                .body(file);
     }
 
     @GetMapping("/{documentId}/pages/{pageNumber}")

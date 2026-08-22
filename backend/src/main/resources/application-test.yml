@@ -13,3 +13,5 @@ spring:
 app:
   security:
     jwt-secret: test-secret-key-which-is-at-least-256-bits-long-for-hs256
+  storage:
+    documents-path: ./target/test-uploads
