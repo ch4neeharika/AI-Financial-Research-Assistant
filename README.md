@@ -4,6 +4,12 @@ Production-ready scaffold for a research assistant that lets users log in, uploa
 
 Auth and market-data lookup are implemented. Document upload and Q&A remain stubs.
 
+## Preview
+
+Sign in and register live in the UI. Documents and research screens are still placeholders.
+
+![Sign in](docs/screenshots/login.png)
+
 ## Stack
 
 | Layer | Technology |
