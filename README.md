@@ -6,9 +6,23 @@ Auth and market-data lookup are implemented. Document upload and Q&A remain stub
 
 ## Preview
 
-Sign in and register live in the UI. Documents and research screens are still placeholders.
+Sign in works. The Documents and Research screens are the main app shell; upload and AI answers are not implemented yet.
+
+**Sign in**
 
 ![Sign in](docs/screenshots/login.png)
+
+**Documents**
+
+![Documents](docs/screenshots/documents.png)
+
+**Research**
+
+![Research](docs/screenshots/research.png)
+
+**Cited page**
+
+![Cited page](docs/screenshots/cited-page.png)
 
 ## Stack
 
